@@ -265,7 +265,7 @@ add_power_of_two_to_number (Number n, Exponent e)
 	  unsigned before = n[0].start[word];
 	  unsigned after = before + inc;
 	  n[0].start[word] = after;
-	  if (after)
+	  if (after >= before)
 	    break;
 	  inc = 1, word++;
 	}
@@ -301,9 +301,10 @@ add_number (Number res, const Number other)
   const unsigned res_count = COUNT (res[0]);
   const unsigned other_count = COUNT (other[0]);
   uint64_t carry = 0;
-  for (unsigned i = 0; i < other_count; i++)
+  for (unsigned i = 0; i < other_count || (carry && i < res_count); i++)
     {
-      carry += other[0].start[i];
+      if (i < other_count)
+	carry += other[0].start[i];
       if (i < res_count)
 	{
 	  carry += res[0].start[i];
@@ -322,20 +323,20 @@ sub_number (Number res, const Number other)
 {
   const unsigned res_count = COUNT (res[0]);
   const unsigned other_count = COUNT (other[0]);
-  uint64_t carry = 0;
-  for (unsigned i = 0; i < other_count; i++)
+  uint64_t borrow = 0;
+  for (unsigned i = 0; i < other_count || (borrow && i < res_count); i++)
     {
-      carry += other[0].start[i];
+      const uint64_t sub = borrow + (i < other_count ? other[0].start[i] : 0);
       if (i < res_count)
 	{
-	  carry = res[0].start[i] - carry;
-	  res[0].start[i] = (unsigned) carry;
+	  const uint64_t word = res[0].start[i];
+	  res[0].start[i] = (unsigned) (word - sub);
+	  borrow = word < sub;
 	}
       else
-	assert (!carry);
-      carry >>= 32;
+	assert (!sub);
     }
-  assert (!carry);
+  assert (!borrow);
   normalize_number (res);
 }
 
