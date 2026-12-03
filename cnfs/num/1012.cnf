@@ -1,0 +1,7 @@
+c add_power_of_two_to_number: carry lost when the word overflows to a non-zero value
+c count 4831838208
+c options
+p cnf 33 3
+2 -1 0
+2 3 -4 0
+-5 -2 3 0

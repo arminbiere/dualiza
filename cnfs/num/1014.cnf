@@ -1,0 +1,12 @@
+c sub_number: borrow is 0xffffffff instead of 1
+c count 15032385536
+c options --discountmax=1000 --no-elim
+p cnf 38 8
+-8 6 -4 0
+4 37 0
+-28 0
+36 18 0
+-6 -8 0
+-6 -36 0
+37 -6 0
+-37 4 0

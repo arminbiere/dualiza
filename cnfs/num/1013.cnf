@@ -1,0 +1,7 @@
+c add_number: carry not propagated past the last word of 'other'
+c count 9663676416
+c options -b
+p cnf 35 3
+5 -6 0
+10 0
+-35 11 0

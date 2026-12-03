@@ -1,0 +1,13 @@
+c sub_number: borrow not propagated past the last word of 'other'
+c count 6442450944
+c options --discountmax=1000
+p cnf 39 9
+15 -36 0
+-37 26 0
+-15 -26 0
+15 -39 0
+11 0
+-36 37 0
+12 -26 0
+-12 36 0
+-7 0
